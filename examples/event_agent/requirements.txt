@@ -1,0 +1,7 @@
+pyyaml
+aiokafka
+redis[hiredis]
+openai
+pydantic>=2
+python-dotenv
+structlog

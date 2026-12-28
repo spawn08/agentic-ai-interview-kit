@@ -1,0 +1,40 @@
+.frame {
+  margin: 1.5rem 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.frame figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  background: var(--ifm-color-emphasis-100);
+  font-size: .85rem;
+  padding: .5rem .75rem;
+}
+.frame strong { margin-right: auto; }
+.frame button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 6px;
+  min-width: 2rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+.frame button:disabled { opacity: .55; cursor: default; }
+.frame output { min-width: 3rem; text-align: center; }
+.viewport { padding: .75rem; }
+.viewport svg { display: block; margin: auto; }
+@media screen {
+  .viewport { overflow: auto; max-height: 72vh; }
+  .viewport:focus-visible { outline-offset: -3px; }
+  .zoomed > div > svg { width: 100%; max-width: none !important; height: auto; }
+}
+@media print {
+  .frame figcaption { display: none; }
+  .viewport > div { width: 100% !important; }
+}

@@ -1,0 +1,8 @@
+sentence-transformers
+rank-bm25
+chromadb
+numpy
+openai
+tiktoken
+pydantic>=2
+python-dotenv

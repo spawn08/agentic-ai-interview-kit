@@ -5,7 +5,19 @@ description: "Architecture design for a deep research agent with multi-source se
 last_verified: 2026-10-12
 ---
 
+import DesignFlow from '@site/src/components/DesignFlow';
+
 # Research Agent
+
+[Design map](./design-map.md) · [Build the research workflow](../projects/research-agent.md)
+
+<DesignFlow title="Publish a finding · preserve its evidence trail" stages={[
+  ['Planner', 'Split the question into claims with a shared search budget.', 'Claim IDs'],
+  ['Retriever', 'Record authorized sources, dates and exact excerpts.', 'Evidence set'],
+  ['Verifier', 'Check support for each claim and mark disputes.', 'Cited report'],
+]} failure="Five articles repeat one press release." recovery="Group them by origin. Record one independent source, not five. Seek independent evidence within budget or label the claim as single-source." />
+
+**Decision:** Stop when a new round adds no independently supported claims or the budget is exhausted. Preserve unresolved questions. Measure supported claims and citation coverage separately: a link can exist without supporting the sentence.
 
 An autonomous research agent takes a research question, searches multiple sources, synthesizes findings, tracks citations, and produces a structured report. This is one of the most compelling agentic system design problems because it demands planning under uncertainty, iterative deepening, cost control, and rigorous information quality assessment.
 
@@ -59,6 +71,9 @@ An autonomous research agent takes a research question, searches multiple source
 ---
 
 ## High-Level Architecture
+
+<details>
+<summary>Deployment detail · source connectors, indexing and quality checks</summary>
 
 ```mermaid
 graph TB
@@ -129,6 +144,8 @@ graph TB
     Planner --> Writer
     Writer --> Research
 ```
+
+</details>
 
 ### Architecture Walkthrough
 

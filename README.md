@@ -1,174 +1,93 @@
-# Agentic AI Interview Kit
+<p align="center">
+  <img src="static/img/logo.svg" width="84" height="84" alt="" />
+</p>
+<h1 align="center">Agentic AI Interview Kit</h1>
+<p align="center">
+  Practice designing, building and debugging AI agents.<br />
+  Follow a request from the architecture diagram to the Python that handles it.
+</p>
+<p align="center">
+  <a href="https://spawn08.github.io/agentic-ai-interview-kit/"><strong>Read the guide</strong></a> ·
+  <a href="docs/projects/build-map.md">Explore projects</a> ·
+  <a href="docs/interview-questions/agent-architecture-qa.md">Practice questions</a> ·
+  <a href="https://github.com/spawn08/agentic-ai-interview-kit/issues">Report an issue</a>
+</p>
+<p align="center">
+  <a href="https://github.com/spawn08/agentic-ai-interview-kit/actions/workflows/content-check.yml"><img alt="Content checks" src="https://github.com/spawn08/agentic-ai-interview-kit/actions/workflows/content-check.yml/badge.svg" /></a>
+  <img alt="Nine projects" src="https://img.shields.io/badge/projects-9-5b21b6" />
+  <img alt="Node 20 or newer" src="https://img.shields.io/badge/Node-20%2B-334155" />
+  <img alt="Python 3.11 for project walkthroughs" src="https://img.shields.io/badge/Python-3.11-0f766e" />
+</p>
 
-[![GitHub Pages](https://img.shields.io/badge/docs-live-brightgreen?style=flat&logo=github)](https://spawn08.github.io/agentic-ai-interview-kit/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Built with Docusaurus](https://img.shields.io/badge/built%20with-Docusaurus-5b21b6?logo=docusaurus)](https://docusaurus.io/)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D20.0-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+## Start with a decision
 
-**The comprehensive, open-source study guide for mastering agentic AI -- from foundations to production system design.** Built for engineers preparing for interviews and practitioners building real-world agentic systems.
+**Two customers ask where their orders are.** The intent router is equally confident in both cases, but only one order exists. What should the assistant say, and which component should decide?
 
-[**Read the Docs**](https://spawn08.github.io/agentic-ai-interview-kit/) | [**Report an Issue**](https://github.com/spawn08/agentic-ai-interview-kit/issues) | [**Contribute**](https://github.com/spawn08/agentic-ai-interview-kit/pulls)
-
----
-
-## Why This Exists
-
-Agentic AI -- systems where LLMs autonomously observe, reason, act, and learn -- is becoming the dominant architecture for intelligent applications. Yet there is no single, structured resource that covers the full spectrum from foundational LLM knowledge through production system design, all organized for interview preparation.
-
-This project fills that gap with **60+ in-depth pages** covering theory, design patterns, framework walkthroughs, runnable code, system design case studies, and a comprehensive interview question bank.
-
----
-
-## What's Inside
-
-The guide is organized into seven progressive sections. Each builds on the previous one.
-
-### Learning Path
-
-| # | Section | Topics | Pages |
-|---|---------|--------|-------|
-| 1 | **Foundations** | LLM internals, prompting, embeddings, RAG, fine-tuning, evaluation metrics | 6 |
-| 2 | **Core Concepts** | Agent loop, tool use, memory architectures, planning & reasoning, guardrails | 6 |
-| 3 | **Design Patterns** | ReAct, Chain-of-Thought, reflection, multi-agent, plan-and-execute, HITL | 8 |
-| 4 | **Frameworks** | LangChain, LangGraph, CrewAI, AutoGen, Semantic Kernel, LlamaIndex, OpenAI | 8 |
-| 5 | **Implementations** | ReAct agent, RAG agent, multi-agent crew, LangGraph workflow, eval harness | 6 |
-
-### System Design
-
-| Section | Topics | Pages |
-|---------|--------|-------|
-| **Principles & Patterns** | Orchestration, state management, tool registries, observability, security | 8 |
-| **Case Studies** | Customer support, code assistant, data pipeline, research agent, and 9 more | 13 |
-
-### Interview Prep
-
-| Section | Topics | Pages |
-|---------|--------|-------|
-| **Question Bank** | Foundational, architecture, design patterns, system design, framework, coding, behavioral | 7 |
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) >= 20.0
-- npm (included with Node.js)
-
-### Local Development
+Run the [customer support project](docs/projects/customer-support-agent.md) to see five synthetic conversations, including a lookup that ends in human review. With Python 3.11 or 3.12 in an activated virtual environment, start from the repository root:
 
 ```bash
-# Clone the repository
+cd examples/customer_support
+python -m pip install -r requirements.txt
+python -m support
+python -m unittest discover -s tests -v
+```
+
+The default demo needs **no API key**. Follow [the graph](examples/customer_support/support/graph.py) into [the use cases](examples/customer_support/support/application.py), then inspect [the tests](examples/customer_support/tests/test_graph.py). For a standard-library-only exercise, try [SOC alert routing](docs/projects/clean-architecture.md).
+
+## Choose a learning path
+
+| Goal | Read | Practice |
+| --- | --- | --- |
+| Explain the agent loop | [What is an agent?](docs/core-concepts/what-are-agents.md) | [Trace a tool call](docs/implementations/tool-calling-agent.md) |
+| Improve answer quality | [Context engineering](docs/core-concepts/context-engineering.md) | [Evaluate a run](docs/implementations/evaluation-harness.md) |
+| Prepare for system design | [Architecture map](docs/architecture-design/design-map.md) | [Run a design lab](docs/architecture-design/design-labs.md) |
+| Defend a release decision | [Security review](docs/cybersecurity/overview.md) | [Rehearse an incident](docs/cybersecurity/incident-exercise.md) |
+
+## Nine projects, nine design questions
+
+Each walkthrough connects runtime steps, source files and failure paths. Open the **guide** on the site for rendered diagrams and listings, or browse **Python** here. Use a separate environment per project. Live paths may require services, model downloads or paid APIs.
+
+| Guide | Python | Interview prompt |
+| --- | --- | --- |
+| [Customer support](https://spawn08.github.io/agentic-ai-interview-kit/projects/customer-support-agent) | [Source](examples/customer_support/) | When should a confident agent escalate? |
+| [Deep research](https://spawn08.github.io/agentic-ai-interview-kit/projects/research-agent) | [Source](examples/research_agent/) | When is another search worth its cost? |
+| [Code assistant](https://spawn08.github.io/agentic-ai-interview-kit/projects/code-assistant-agent) | [Source](examples/code_assistant/) | What survives a failed edit? |
+| [Data pipeline](https://spawn08.github.io/agentic-ai-interview-kit/projects/data-pipeline-agent) | [Source](examples/data_pipeline/) | Can finance independently reproduce the total? |
+| [LLM gateway](https://spawn08.github.io/agentic-ai-interview-kit/projects/llm-gateway) | [Source](examples/llm_gateway/) | Who pays for the losing request in a race? |
+| [Evaluation framework](https://spawn08.github.io/agentic-ai-interview-kit/projects/agent-evaluation-framework) | [Source](examples/agent_evaluation/) | Is a missing score a regression or a broken run? |
+| [Temporal orchestration](https://spawn08.github.io/agentic-ai-interview-kit/projects/multi-agent-orchestration) | [Source](examples/multi_agent_orchestration/) | What happens when approval outlives the worker? |
+| [Production RAG](https://spawn08.github.io/agentic-ai-interview-kit/projects/production-rag-engine) | [Source](examples/production_rag/) | Can a retrieved passage be absent from the answer context? |
+| [Event-driven agent](https://spawn08.github.io/agentic-ai-interview-kit/projects/event-driven-agent) | [Source](examples/event_agent/) | What happens if a consumer crashes before commit? |
+
+### Review the trust boundaries
+
+Trace one request across [workload identity](docs/cybersecurity/agent-identity-infrastructure.md), [secure memory](docs/cybersecurity/secure-memory-architecture.md), [data governance](docs/cybersecurity/data-governance.md) and [security observability](docs/cybersecurity/enterprise-security-observability.md). The guides distinguish what the demo implements from what a production deployment must enforce.
+
+## Run the documentation locally
+
+Use [Node.js 20+](https://nodejs.org/) and npm. Python 3 is also needed for the content checks.
+
+```bash
 git clone https://github.com/spawn08/agentic-ai-interview-kit.git
 cd agentic-ai-interview-kit
-
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm start
 ```
 
-The site opens at `http://localhost:3000/agentic-ai-interview-kit/`. Changes to Markdown files are reflected instantly via hot reload.
+Open [the local site](http://localhost:3000/agentic-ai-interview-kit/). Docusaurus renders the Markdown, Mermaid diagrams and Python listings directly from the checkout.
 
-### Production Build
+## Contribute
+
+Edit prose in [`docs/`](docs/), runnable projects in [`examples/`](examples/) and navigation in [`sidebars.ts`](sidebars.ts). Change the Python file rather than copying it into Markdown. Include a reproducible failure case and run the relevant offline check before opening a pull request.
 
 ```bash
-# Generate static output
+npm test
+npm run check:content
+npm run typecheck
 npm run build
-
-# Preview the production build locally
 npm run serve
 ```
 
-Static output is written to the `build/` directory and can be deployed to any static hosting service.
+The production build is written to `build/`. See [CI](.github/workflows/content-check.yml) for the Python environments and [Docusaurus configuration](docusaurus.config.ts) for GitHub Pages settings. Maintainers can deploy with `USE_SSH=true npm run deploy` from an authorized checkout.
 
----
-
-## Where Should I Start?
-
-| Your Experience | Start Here | Time Estimate |
-|-----------------|------------|---------------|
-| New to LLMs | [Foundations: LLM Fundamentals](https://spawn08.github.io/agentic-ai-interview-kit/foundations/llm-fundamentals) | 20--25 hours (full guide) |
-| Comfortable with LLMs, new to agents | [Core Concepts: What Are Agents](https://spawn08.github.io/agentic-ai-interview-kit/core-concepts/what-are-agents) | 15--18 hours |
-| Built simple agents, want depth | [Design Patterns: ReAct](https://spawn08.github.io/agentic-ai-interview-kit/design-patterns/react-pattern) | 10--12 hours |
-| Experienced practitioner, interview prep | [Interview Questions](https://spawn08.github.io/agentic-ai-interview-kit/interview-questions/foundational-qa) | 5--8 hours |
-
----
-
-## Project Structure
-
-```
-agentic-ai-interview-kit/
-├── docs/                          # All documentation content (Markdown + MDX)
-│   ├── index.md                   # Landing page
-│   ├── foundations/               # Section 1: LLM fundamentals
-│   ├── core-concepts/             # Section 2: Agent building blocks
-│   ├── design-patterns/           # Section 3: Architectural patterns
-│   ├── frameworks/                # Section 4: Framework guides
-│   ├── implementations/           # Section 5: Runnable code examples
-│   ├── system-design/             # Section 6: System design & case studies
-│   └── interview-questions/       # Section 7: Question bank
-├── src/css/                       # Custom theme styles
-├── static/                        # Static assets (images, favicons)
-├── docusaurus.config.ts           # Site configuration
-├── sidebars.ts                    # Navigation structure
-└── package.json
-```
-
----
-
-## Tech Stack
-
-| Component | Technology |
-|-----------|-----------|
-| Static site generator | [Docusaurus 3](https://docusaurus.io/) |
-| Diagrams | [Mermaid](https://mermaid.js.org/) (rendered natively) |
-| Search | [docusaurus-search-local](https://github.com/easyops-cn/docusaurus-search-local) |
-| Hosting | [GitHub Pages](https://pages.github.com/) |
-| Code highlighting | [Prism](https://prismjs.com/) (Python, Bash, JSON, YAML) |
-
----
-
-## Deployment
-
-The site is deployed to GitHub Pages at:
-
-**https://spawn08.github.io/agentic-ai-interview-kit/**
-
-To deploy manually:
-
-```bash
-# Deploy to GitHub Pages via SSH
-USE_SSH=true npm run deploy
-
-# Or via HTTPS
-GIT_USER=<your-github-username> npm run deploy
-```
-
----
-
-## Contributing
-
-Contributions are welcome -- whether it's fixing a typo, improving an explanation, adding a new case study, or expanding the question bank.
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-topic`)
-3. Make your changes
-4. Run the build to verify (`npm run build`)
-5. Submit a pull request
-
-Please ensure all Markdown renders correctly and any code examples are tested against Python 3.10+.
-
----
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-<p align="center">
-  <strong>Built with care for the agentic AI community.</strong><br/>
-  If this resource helped you, consider giving it a star on GitHub.
-</p>
+License: MIT, as declared in [`package.json`](package.json).

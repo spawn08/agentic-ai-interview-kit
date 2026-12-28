@@ -1,0 +1,5 @@
+temporalio>=1.11
+langchain
+langchain-openai
+pydantic>=2
+python-dotenv

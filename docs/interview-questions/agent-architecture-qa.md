@@ -9,6 +9,8 @@ last_verified: 2026-10-12
 
 These 19 questions cover the core concepts of agentic AI systems: the agent loop, tool integration, memory architectures, planning strategies, and orchestration patterns. These are the questions that separate candidates who have only used LLM APIs from those who understand how to build autonomous systems.
 
+**Prefer a mock interview?** [Work through a Python design lab](../architecture-design/design-labs.md) before reading the answers. Explain who chooses a tool, who approves a write and how you detect incomplete work.
+
 :::info Interview Context
 Agent architecture questions are common in mid-level to senior AI engineering interviews. Interviewers want to see that you understand the fundamental building blocks, not just the frameworks that abstract them away.
 :::

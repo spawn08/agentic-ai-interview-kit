@@ -13,6 +13,7 @@ import importlib
 import re
 import sys
 import warnings
+from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
@@ -67,6 +68,7 @@ PAGE_LOCAL_MODULES = {
     "docs/implementations/basic-react-agent.md": {"state", "tools", "nodes", "graph"},
     "docs/implementations/rag-agent-with-tools.md": {"state", "nodes", "routing", "vectorstore", "graph"},
     "docs/projects/research-agent.md": {"state", "tools", "nodes", "graph"},
+    "docs/projects/customer-support-agent.md": {"support"},
     "docs/implementations/multi-agent-crew.md": {"state", "agents", "supervisor", "graph"},
     "docs/implementations/langgraph-workflow.md": {"state", "nodes", "routing", "graph"},
     "docs/implementations/tool-calling-agent.md": {"state", "tools", "nodes", "graph"},
@@ -88,6 +90,14 @@ def python_blocks(text: str):
     lines = text.split("\n")
     i = 0
     while i < len(lines):
+        # Include Python published by MDX, but never interpret imports inside fences.
+        source = re.fullmatch(
+            r"import \w+ from '\.\./\.\./scripts/lib/lab-source-loader\.cjs!@site/examples/([\w/-]+\.py)';",
+            lines[i],
+        )
+        if source:
+            path = Path(__file__).resolve().parents[1] / source[1]
+            yield i + 1, path.read_text(encoding="utf-8")
         m = OPEN.match(lines[i])
         if not m:
             i += 1
@@ -168,7 +178,7 @@ def main(paths: list[str]) -> int:
         local = PAGE_LOCAL_MODULES.get(page_key(path), set())
         used: set[str] = set()
         for mod in sorted(local):
-            if f"{mod}.py" not in text:
+            if f"{mod}.py" not in text and f"/{mod}/" not in text:
                 print(f"EXCLUDE {path}: '{mod}' is excluded but the page never mentions {mod}.py")
                 failures += 1
         for n, (line, code) in enumerate(python_blocks(text), 1):

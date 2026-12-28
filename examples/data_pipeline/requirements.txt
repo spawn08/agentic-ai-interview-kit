@@ -1,0 +1,4 @@
+langchain-openai
+langchain-core
+sqlalchemy>=2
+python-dotenv

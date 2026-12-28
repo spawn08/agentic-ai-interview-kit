@@ -1,11 +1,13 @@
 ---
 sidebar_position: 9
-title: "Agent Interoperability Protocols (A2A)"
+title: "Agent Interoperability Protocols (A2A and ACP)"
 description: How autonomous agents from different teams, frameworks, and vendors discover and delegate work to one another using the A2A protocol, and how it complements MCP.
 last_verified: 2026-10-12
 ---
 
-# Agent Interoperability Protocols (A2A)
+# Agent Interoperability Protocols (A2A and ACP)
+
+**Which ACP?** Agent Communication Protocol (BeeAI) joined A2A. Agent Client Protocol connects editors to coding agents. Follow a [review from an editor session to a remote task](../architecture-design/agent-protocol-gateway.md) to see why a session ID cannot substitute for a task ID.
 
 Most multi-agent systems today run **in-process**: a single codebase wires several agents together with a framework like LangGraph or CrewAI, sharing memory, tools, and state. But the moment agents are built by **different teams, frameworks, or vendors**, that shared-memory assumption breaks. Agent interoperability protocols standardize how autonomous agents discover and delegate work to one another as **opaque peers** across a network boundary -- without exposing their internal state, memory, prompts, or tools. The leading open standard is the **Agent2Agent (A2A)** protocol, originated by Google and now a Linux Foundation project.
 
@@ -24,7 +26,7 @@ The first design decision is whether you need a wire protocol at all. In-process
 | Ownership | One team, one codebase | Different orgs / vendors / teams |
 | Framework | Single (LangGraph, CrewAI, AutoGen) | Mixed and independent |
 | State sharing | Shared memory and objects | None -- agents are opaque |
-| Transport | Function calls | HTTP + JSON-RPC 2.0 over the network |
+| Transport | Function calls | JSON-RPC, gRPC or HTTP+JSON, as advertised by the peer |
 | Coupling | Tight | Loose, contract-based |
 | Discovery | Import / registry in code | Agent Card over HTTP |
 | Best for | Cohesive apps, low latency | Federated ecosystems, third-party agents |

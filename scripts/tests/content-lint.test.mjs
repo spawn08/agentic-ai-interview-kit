@@ -264,6 +264,11 @@ test('a Legacy heading inside a code fence is not a Legacy section', () => {
 
 // ------------------------------------------------------------ last_verified
 
+test('last_verified: reads front matter on Windows checkouts', () => {
+  const windowsPage = page('body').replaceAll('\n', '\r\n');
+  assert.deepEqual(lintLastVerified('p', windowsPage, TODAY).errors, []);
+});
+
 test('last_verified: missing and malformed and future are errors', () => {
   assert.match(lintLastVerified('p', '---\ntitle: T\n---\nbody', TODAY).errors[0], /missing last_verified/);
   assert.match(lintLastVerified('p', page('x', 'last_verified: 2026-13-40'), TODAY).errors[0], /not a valid/);

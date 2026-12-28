@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Agentic AI Interview Kit',
   tagline: 'From foundations to architecture design — your complete guide to agentic AI',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.svg',
 
   future: {
     v4: true,
@@ -104,13 +104,19 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'architectureDesign',
           position: 'left',
-          label: 'Architecture Design',
+          label: 'Architecture',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'cybersecurity',
+          position: 'left',
+          label: 'Cybersecurity',
         },
         {
           type: 'docSidebar',
           sidebarId: 'projects',
           position: 'left',
-          label: 'Real-World Projects',
+          label: 'Projects',
         },
         {
           type: 'docSidebar',
@@ -140,7 +146,8 @@ const config: Config = {
           title: 'Build',
           items: [
             {label: 'Frameworks', to: '/frameworks/langchain-overview'},
-            {label: 'Architecture Design', to: '/architecture-design/design-principles'},
+            {label: 'Architecture Design', to: '/architecture-design/design-map'},
+            {label: 'Cybersecurity', to: '/cybersecurity/overview'},
             {label: 'Real-World Projects', to: '/projects/customer-support-agent'},
           ],
         },

@@ -120,7 +120,7 @@ export function legacySectionRanges(text) {
 // ---------------------------------------------------------------- front matter
 
 export function parseFrontmatter(text) {
-  const m = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text);
+  const m = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
   if (!m) return null;
   // CORE_SCHEMA keeps dates as strings (no implicit timestamp type).
   const data = yaml.load(m[1], { schema: yaml.CORE_SCHEMA }) ?? {};

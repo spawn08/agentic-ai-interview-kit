@@ -5,7 +5,19 @@ description: "Architecture design for a production AI-powered customer support a
 last_verified: 2026-10-12
 ---
 
+import DesignFlow from '@site/src/components/DesignFlow';
+
 # Customer Support Agent
+
+[Design map](./design-map.md) · [Build the support workflow](../projects/customer-support-agent.md)
+
+<DesignFlow title="Refund request · separate conversation from commitment" stages={[
+  ['Support', 'Resolve the authenticated order and item.', 'Order version'],
+  ['Policy', 'Check eligibility and collect approval for the exact amount.', 'Operation ID'],
+  ['Payments', 'Post once and return the confirmed status.', 'Ledger receipt'],
+]} failure="The chat disconnects just after submission." recovery="Recover by operation ID, not chat ID. Show pending until the provider confirms. Measure unresolved refunds by age, not just chat latency." />
+
+**Decision:** Keep status lookups available during a payment outage. Do not queue a fresh refund on reconnect. The [action gateway](./enterprise-action-gateway.md) owns this boundary; the return agent below is its client.
 
 This design covers a production-grade AI-powered customer support agent that handles customer inquiries via chat, resolves common issues autonomously, and escalates to human agents when necessary. It is a canonical interview problem that tests your ability to combine LLM orchestration, tool integration, cost optimization, and production reliability.
 
@@ -62,6 +74,9 @@ Before designing, clarify these with the interviewer:
 ---
 
 ## High-Level Architecture
+
+<details>
+<summary>Deployment detail · channels, routing, storage and telemetry</summary>
 
 ```mermaid
 graph TB
@@ -129,6 +144,8 @@ graph TB
     FAQ --> LF
     OTel --> Grafana
 ```
+
+</details>
 
 ### Architecture Walkthrough
 

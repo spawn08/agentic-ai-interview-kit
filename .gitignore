@@ -4,6 +4,16 @@
 # Production
 /build
 
+# Local example settings and generated artifacts
+.env
+.venv/
+/examples/data_pipeline/sample_data.db
+/examples/data_pipeline/output/
+/examples/agent_evaluation/eval_results/
+/examples/agent_evaluation/report.md
+/examples/production_rag/chroma_db/
+/examples/production_rag/report.json
+
 # Python
 __pycache__
 *.pyc

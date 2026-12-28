@@ -1,0 +1,16 @@
+.directory { margin-block: 1.5rem; }
+.filters, .row { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.filters { background: var(--ifm-color-emphasis-100); border-radius: .7rem; padding: 1rem; }
+.filters input[type='search'] { flex: 1 1 18rem; min-width: 0; }
+.filters select, .filters input[type='search'], .filters button {
+  max-width: 100%; font: inherit; color: inherit; padding: .48rem .7rem;
+  background: var(--ifm-background-surface-color); border: 1px solid var(--ifm-color-emphasis-400); border-radius: .4rem;
+}
+.filters button, .filters label, .filters select { cursor: pointer; }
+.filters label { margin-right: auto; }
+.directory h2 { font-size: 1.25rem; margin: 1.8rem 0 .2rem; }
+.row { padding: .82rem 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
+.row div { flex: 1 1 18rem; }
+.row a { font-weight: 600; }
+.row span { display: block; font-size: .92rem; color: var(--ifm-color-emphasis-800); }
+.row > a { font-size: .87rem; }

@@ -1,0 +1,12 @@
+openai
+httpx
+redis
+numpy
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp
+fastapi
+uvicorn
+pydantic>=2
+tiktoken
+python-dotenv

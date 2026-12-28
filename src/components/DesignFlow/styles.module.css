@@ -1,0 +1,81 @@
+.flow {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+  background: var(--ifm-color-emphasis-100);
+  container-type: inline-size;
+}
+.flow figcaption { font-weight: 700; }
+.flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+.flow ol li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  background: var(--ifm-background-surface-color);
+  border-radius: 8px;
+  border-top: 3px solid var(--ifm-color-primary);
+  padding: .85rem;
+  margin: 0;
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
+.flow li:last-child { border-color: #0d9488; }
+.flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  inset: 45% -1.6rem auto auto;
+  text-align: center;
+  width: 1.6rem;
+  color: var(--ifm-color-primary);
+  font-weight: bold;
+}
+.flow small {
+  margin-top: auto;
+  padding-top: .5rem;
+  border-top: 1px dashed var(--ifm-color-emphasis-300);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: .8rem;
+}
+.flow .active { box-shadow: 0 0 0 2px var(--ifm-color-primary); }
+.flow button {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-400);
+  color: var(--ifm-color-primary);
+  padding: .4rem .6rem;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.flow button:hover { text-decoration: underline; }
+.flow button[aria-pressed='true'] {
+  color: var(--ifm-background-surface-color);
+  background: var(--ifm-color-primary);
+}
+.trace {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  border-block: 1px solid var(--ifm-color-emphasis-300);
+  padding: .85rem 0;
+  font-size: .92rem;
+}
+.trace p { margin: 0; flex: 1 1 18rem; overflow-wrap: anywhere; }
+.flow details { margin: 0; padding: .75rem; }
+.flow summary { cursor: pointer; font-weight: 600; }
+.flow details p { margin: .6rem 0 0; }
+@container (max-width: 34rem) {
+  .flow ol { grid-template-columns: 1fr; }
+  .flow li:not(:last-child)::after { content: '↓'; inset: 100% auto auto 45%; }
+}

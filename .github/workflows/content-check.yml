@@ -32,6 +32,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: npm ci
+      - name: Offline system design labs
+        run: python -m unittest discover -s examples/design_labs
+      - name: SOC reference project
+        working-directory: examples/soc_triage
+        run: python -m unittest discover -s tests -v
       - name: Node regression tests (lint logic)
         run: npm test
       - name: Content lint (model IDs, deprecations, last_verified, python fence syntax)
@@ -40,6 +45,36 @@ jobs:
         run: npm run typecheck
       - name: Build site
         run: npm run build
+
+  project-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install offline check dependencies (no embedding weights or vector database)
+        working-directory: examples
+        run: |
+          python -m pip install rank-bm25 tiktoken -r llm_gateway/requirements.txt \
+            -r event_agent/requirements.txt -r multi_agent_orchestration/requirements.txt \
+            -r data_pipeline/requirements.txt -r research_agent/requirements.txt \
+            -r agent_evaluation/requirements.txt
+      - name: Exercise synthetic project fixtures
+        working-directory: examples
+        run: |
+          python code_assistant/check_editor.py
+          python research_agent/check_research.py
+          python production_rag/check_retrieval.py
+          python llm_gateway/check_gateway.py
+          python event_agent/check_events.py
+          python multi_agent_orchestration/check_workflow.py
+          (cd data_pipeline && python data_pipeline_agent.py --setup && python check_data.py)
+          cd agent_evaluation
+          python -m eval_framework run --agent fixture_agent --dataset echo --version 1 --skip-judge --output report.md
+          id=$(basename eval_results/*.json .json)
+          python -m eval_framework gate --baseline "$id" --candidate "$id"
 
   examples-pinned:
     # EXACT versions from examples/langchain-v1/requirements-verified.txt (pip freeze of the verified
@@ -56,6 +91,11 @@ jobs:
       - run: pip install -r examples/langchain-v1/requirements-verified.txt
       - run: python examples/langchain-v1/check_doc_imports.py
       - run: pytest examples/langchain-v1
+      - name: Customer support package and offline LangGraph conversations
+        working-directory: examples/customer_support
+        run: |
+          python -m unittest discover -s tests -v
+          python -m support
 
   examples-tier1-imports:
     # NOT pinned: requirements-<framework>.txt install latest releases in isolated environments.

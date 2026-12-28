@@ -5,7 +5,19 @@ description: "Architecture design for an AI agent that builds, manages, and moni
 last_verified: 2026-10-12
 ---
 
+import DesignFlow from '@site/src/components/DesignFlow';
+
 # Data Pipeline Agent
+
+[Design map](./design-map.md) · [Build the pipeline project](../projects/data-pipeline-agent.md)
+
+<DesignFlow title="Publish a partition · separate generation from promotion" stages={[
+  ['Catalog', 'Pin the source snapshot, schema and time range.', 'Input manifest'],
+  ['Worker', 'Write to staging. Compare counts, keys and totals.', 'Quality report'],
+  ['Publisher', 'Atomically advance the consumer-visible version.', 'Published pointer'],
+]} failure="A backfill finishes after a newer hourly job." recovery="Compare the expected publication version with the actual pointer. On conflict, keep the newer result visible and reconcile the late partition. Retain both manifests for lineage." />
+
+**Decision:** Let the agent suggest a transformation, not relax acceptance rules. A stale but verified partition may be preferable to silently corrupting downstream aggregates. Publish freshness alongside quality and alert the dataset owner when the agreed lag is exceeded.
 
 Design an AI agent that helps data engineers build and manage data pipelines by automating schema discovery, transformation generation, data quality checks, pipeline monitoring, and self-healing. This is a strong system design interview topic because it combines agentic reasoning with infrastructure automation and demands both correctness and efficiency at scale.
 
@@ -59,6 +71,9 @@ Design an AI agent that helps data engineers build and manage data pipelines by 
 ---
 
 ## High-Level Architecture
+
+<details>
+<summary>Deployment detail · catalog, generation, validation and runners</summary>
 
 ```mermaid
 graph TB
@@ -132,6 +147,8 @@ graph TB
     Validator --> RunHistory
     RunHistory --> Monitor
 ```
+
+</details>
 
 ### Architecture Walkthrough
 

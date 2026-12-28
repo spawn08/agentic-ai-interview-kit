@@ -5,7 +5,19 @@ description: "Architecture design for a production AI coding assistant with real
 last_verified: 2026-10-12
 ---
 
+import DesignFlow from '@site/src/components/DesignFlow';
+
 # AI Code Assistant
+
+[Design map](./design-map.md) · [Build the coding loop](../projects/code-assistant-agent.md) · [Editor ACP and remote review](./agent-protocol-gateway.md) · [Always-on CI watcher](./persistent-agents.md)
+
+<DesignFlow title="Multi-file edit · verify the exact revision" stages={[
+  ['IDE', 'Freeze the selected workspace and permitted paths.', 'Base revision'],
+  ['Edit worker', 'Produce a patch in an isolated workspace.', 'Patch digest'],
+  ['Independent CI', 'Test the candidate and send the diff to review.', 'Test receipt'],
+]} failure="The target branch advances while tests run." recovery="Keep the old result for audit. Rebuild against the current base and rerun checks before merge. Never attach an old green result to a different diff." />
+
+**Decision:** Give inline completions reserved capacity. Cancel stale suggestions on the next keystroke; never cancel a durable edit merely because the editor disconnected. Track completion p95 and time to a verified patch separately.
 
 Design a production AI coding assistant that provides real-time code completions, chat-based assistance, multi-file editing, test generation, code review automation, and CI/CD integration at scale. This is one of the most complex agentic system designs -- it combines low-latency inference, deep codebase understanding, multi-step planning, and high-stakes execution.
 
@@ -71,6 +83,9 @@ Design a production AI coding assistant that provides real-time code completions
 The system follows a **dual-path design**: a fast completion path optimized for sub-200ms latency, and a deep agent path for multi-step tasks like editing, testing, and reviewing.
 
 ### System Architecture
+
+<details>
+<summary>Deployment detail · compare completion and edit queues</summary>
 
 ```mermaid
 graph TB
@@ -173,6 +188,8 @@ graph TB
     Orch --> PG
     Indexer --> ObjStore
 ```
+
+</details>
 
 ### Agent Orchestration Detail
 

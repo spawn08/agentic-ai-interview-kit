@@ -1,167 +1,74 @@
 ---
 slug: /
 sidebar_position: 1
+sidebar_label: Start here
 title: "Agentic AI Interview Kit"
-description: "Your complete guide to agentic AI — from foundations to architecture design and real-world projects"
-last_verified: 2026-10-12
+description: "Choose a learning path, build an agent, or practice enterprise and frontier AI system design."
+last_verified: 2026-12-28
 ---
 
 import ModelsReference from './_shared/models.md';
 
 # Agentic AI Interview Kit
 
-**The comprehensive, open-source study guide for mastering agentic AI concepts, design patterns, architecture design, and real-world implementations -- built for engineers preparing for interviews and practitioners building production systems.**
+[**System design map**](./architecture-design/design-map.md) · [**Cybersecurity**](./cybersecurity/overview.md) · [**Build a customer support agent**](./projects/customer-support-agent.md)
 
----
+**Start with a decision:** A customer asks, “Where is my refund?” If you have the order ID and a status API, use a lookup. If the evidence spans several systems and the next check depends on what you find, an agent can choose the next step. Issuing a refund is a separate permission.
 
-## What Is Agentic AI?
+**Have 30 minutes?** [Practice a system design interview in Python](./architecture-design/design-labs.md). Choose an incident, inventory or recall case, defend a design, then run the failure scenario. No API key required.
 
-Large language models can do more than answer questions. When you give an LLM the ability to **observe** its environment, **reason** about what to do next, **act** by calling tools or APIs, and **learn** from the results, you have built an **agent**. Agentic AI is the discipline of designing, building, and evaluating these autonomous systems.
+## Choose your path
 
-Unlike traditional software that follows a predetermined control flow, agentic systems exhibit:
+### Beginner · Explain one run
 
-- **Autonomy** -- they decide which steps to take without explicit human instruction for every action.
-- **Tool use** -- they interact with external systems (databases, APIs, code interpreters) to accomplish goals.
-- **Memory** -- they maintain context across interactions, both short-term (within a conversation) and long-term (across sessions).
-- **Planning** -- they decompose complex goals into sub-tasks and execute them in a reasoned order.
-- **Self-correction** -- they evaluate their own outputs and retry or adjust when something goes wrong.
+[LLM basics](./foundations/llm-fundamentals.md) → [The agent loop](./core-concepts/what-are-agents.md) → [Tool calls](./core-concepts/tools-and-function-calling.md) → [First walkthrough](./implementations/basic-react-agent.md)
 
-This matters because agentic AI is rapidly becoming the architecture of choice for building intelligent applications -- from autonomous coding assistants and research agents to multi-agent orchestration platforms that coordinate dozens of specialized agents.
+**Try it:** Sketch what the agent observes, which tool it can call, and when it must stop. What if the order ID is missing?
 
-:::tip Why Now?
-An agent is a **Model + Harness**: a capable foundation model plus the harness around it -- the loop, tools, memory, context management, guardrails, and observability. Models keep getting stronger, and production-grade harness infrastructure (tool protocols, vector databases, observability platforms) has made agentic AI practical for real-world systems. Most of the engineering skill is now in the harness: start with [What Are Agents?](core-concepts/what-are-agents.md) and [Context Engineering](core-concepts/context-engineering.md). Interview questions in this space are growing fast.
-:::
+### Intermediate · Build and test
 
----
+[Retrieval](./foundations/rag-basics.md) → [Context engineering](./core-concepts/context-engineering.md) → [RAG with tools](./implementations/rag-agent-with-tools.md) → [Evaluation harness](./implementations/evaluation-harness.md)
 
-## What You Will Learn
+**Try it:** Give the agent an expired policy and a current one. Check both the cited version and the action taken. Repeat with no authorized documents.
 
-This guide is organized into eight progressive sections. Each section builds on the previous one.
+### Advanced · Design a production system
 
-### 1. Foundations
-Prerequisite knowledge that every agentic AI engineer must have. Covers LLM internals, prompting techniques, embeddings, RAG pipelines, fine-tuning tradeoffs, and evaluation metrics. If you are new to LLMs, start here.
+[System design map](./architecture-design/design-map.md) → [Enterprise actions](./architecture-design/enterprise-action-gateway.md) → [Inference serving](./architecture-design/inference-serving.md) → [Model release gates](./architecture-design/model-release-pipeline.md)
 
-### 2. Core Concepts
-The building blocks of agentic systems. Covers the agent loop (Observe-Think-Act), tool use and function calling, memory architectures (short-term, long-term, episodic), planning and reasoning strategies (ReAct, Plan-and-Execute, Tree of Thought), and guardrails.
+**Try it:** A model upgrade lowers latency but doubles duplicate requests. Show where you measure the regression, prevent a second refund and roll back safely.
 
-### 3. Design Patterns
-Proven architectural patterns for building agents. Covers single-agent patterns (router, chain, state machine), multi-agent patterns (supervisor, peer-to-peer, hierarchical), human-in-the-loop patterns, and error recovery strategies.
+## Find a topic
 
-### 4. Frameworks
-Hands-on walkthroughs of the most popular agentic AI frameworks. Covers LangChain/LangGraph, LlamaIndex, CrewAI, AutoGen/AG2, OpenAI Agents SDK, and Semantic Kernel. Each walkthrough includes architecture diagrams and working code.
+| I want to… | Start with | Then try |
+|---|---|---|
+| Pick a pattern | [Agent architectures](./core-concepts/agent-architectures.md) | [Plan and execute](./design-patterns/plan-and-execute.md) or [human review](./design-patterns/human-in-the-loop.md) |
+| Connect systems | [MCP for tools and context](./core-concepts/model-context-protocol.md) | [Agent interoperability](./core-concepts/agent-interop-protocols.md) |
+| Choose a framework | [Framework comparison](./frameworks/framework-comparison.md) | [LangGraph workflow](./implementations/langgraph-workflow.md) |
+| Protect enterprise data | [Incident lessons and safeguards](./architecture-design/security-considerations.md) | [Control privileged actions](./architecture-design/enterprise-action-gateway.md) |
+| Build a project | [Project build map](./projects/build-map.md) | [Research](./projects/research-agent.md) or [event-driven agent](./projects/event-driven-agent.md) |
+| Operate a fleet | [Orchestration](./architecture-design/agent-orchestration-at-scale.md) | [Tracing](./architecture-design/observability-and-tracing.md) and [debugging](./architecture-design/production-issues-and-debugging.md) |
+| Understand model development | [Reasoning models](./foundations/reasoning-models.md) | [Fine-tuning](./foundations/fine-tuning-overview.md) and [evaluation](./foundations/evaluation-metrics.md) |
+| Prepare for an interview | [Concept questions](./interview-questions/foundational-qa.md) | [Architecture Q&A](./interview-questions/agent-architecture-qa.md) or [coding challenges](./interview-questions/coding-challenges.md) |
 
-### 5. Code Walkthroughs
-Pattern-focused code examples that teach you the building blocks. Covers ReAct agents, RAG with tools, multi-agent crews, LangGraph workflows, tool calling, and evaluation harnesses.
-
-### 6. Architecture Design
-Interview-ready system design for agentic applications. Each topic follows an interview format: problem statement, clarifying questions, requirements, architecture diagrams, component design rationale, data flow, scaling strategies, cost analysis, and trade-offs. Covers 19 architecture design problems across general-purpose agents, developer tools, platforms, and domain-specific applications.
-
-### 7. Real-World Projects
-Complete, production-grade implementations with runnable code. Four projects covering different frameworks and use cases: a customer support agent (LangGraph), a deep research agent (LangGraph), a code assistant (custom implementation), and a data pipeline agent (LangChain). Each project includes a framework decision rationale explaining why that framework was chosen.
-
-### 8. Interview Prep
-Targeted preparation for agentic AI interviews. Covers common questions organized by difficulty, sample answers, whiteboard exercises, and a study plan.
-
----
-
-## How to Use This Guide
-
-This guide follows a **progressive learning path**. Each section assumes you have absorbed the material in the sections before it.
+## Follow a request
 
 ```mermaid
-graph LR
-    A[Foundations] --> B[Core Concepts]
-    B --> C[Design Patterns]
-    C --> D[Frameworks]
-    D --> E[Code Walkthroughs]
-    E --> F[Architecture Design]
-    F --> G[Real-World Projects]
-    G --> H[Interview Prep]
+flowchart TD
+    A[Customer question] --> B{Known steps?}
+    B -->|Yes| C[Run a fixed lookup]
+    B -->|No| D[Model proposes a tool call]
+    D --> E{Allowed and within budget?}
+    E -->|No| F[Stop or ask for help]
+    E -->|Yes| G[Run tool and check result]
+    G -->|Missing evidence| D
+    G -->|Resolved| H[Answer with evidence]
+    C --> H
 ```
 
-**For each topic, you will find:**
-
-- **Concept explanations** -- clear, concise descriptions of what the concept is and why it matters.
-- **Mermaid diagrams** -- visual representations of architectures, flows, and relationships.
-- **Python code examples** -- practical, runnable code that demonstrates the concept.
-- **Interview angles** -- how the topic is likely to appear in an interview.
-- **Deep dives** -- collapsible sections with additional depth for advanced readers.
-
-:::info Reading Time
-Each page is designed to be read in 10-15 minutes. The entire guide can be completed in a focused weekend of study, or spread across a week of daily sessions.
-:::
-
----
-
-## Quick Start: Where Should You Begin?
-
-Choose your starting point based on your experience level.
-
-| Experience Level | Start Here | Estimated Time |
-|---|---|---|
-| **New to LLMs** | [Foundations: LLM Fundamentals](./foundations/llm-fundamentals) | Full guide (20-25 hours) |
-| **Comfortable with LLMs, new to agents** | [Core Concepts](./core-concepts/what-are-agents) | Sections 2-7 (15-18 hours) |
-| **Built simple agents, want depth** | [Design Patterns](./design-patterns/react-pattern) | Sections 3-7 (10-12 hours) |
-| **Experienced practitioner, interview prep** | [Interview Prep](./interview-questions/foundational-qa) | Section 8 + review (5-8 hours) |
-
-### If You Have One Hour
-
-Read these three pages in order:
-
-1. [LLM Fundamentals](./foundations/llm-fundamentals) -- understand the engine.
-2. [Core Concepts: The Agent Loop](./core-concepts/what-are-agents) -- understand the architecture.
-3. [Design Patterns Overview](./design-patterns/react-pattern) -- understand the playbook.
-
-### If You Have One Day
-
-Work through Foundations and Core Concepts end to end. Build the code examples as you go.
-
-### If You Have One Week
-
-Complete the full guide. Spend extra time on Architecture Design and Real-World Projects, as these sections most closely mirror what you will encounter in senior-level interviews.
-
----
-
-## Prerequisites
-
-To get the most from this guide, you should be comfortable with:
-
-- **Python 3.10+** -- all code examples use Python.
-- **Basic ML concepts** -- you do not need to be a researcher, but familiarity with neural networks, loss functions, and gradient descent helps.
-- **REST APIs** -- you will work with LLM provider APIs (OpenAI, Anthropic).
-- **Software engineering fundamentals** -- data structures, design patterns, distributed systems basics.
-
-:::warning API Keys Required
-Many code examples call LLM APIs. You will need API keys from providers like OpenAI or Anthropic. Where possible, we provide alternatives using open-source models that run locally.
-:::
-
----
+The model proposes; application code checks permissions and limits. A tool result updates this run, not the model's weights. For a write, add an [approval and reconciliation step](./architecture-design/enterprise-action-gateway.md).
 
 ## Model and Price Reference
 
-Examples in this guide read model IDs from environment variables (`AGENT_MODEL`, `AGENT_EMBEDDING_MODEL`). The current example IDs and list prices live in one place:
+No API key is needed to read the guide. Before running hosted examples, check the provider, set a spend limit and use test data. Treat the prices below as a dated snapshot.
 
 <ModelsReference />
-
----
-
-## Contributing
-
-This is an open-source project. If you find errors, want to add content, or have suggestions, please open an issue or pull request. The goal is to make this the best freely available resource for agentic AI interview preparation.
-
----
-
-<details>
-<summary><strong>Notation and Conventions Used in This Guide</strong></summary>
-
-Throughout this guide, we use the following conventions:
-
-- **Bold terms** indicate key vocabulary that you should know for interviews.
-- `Code blocks` are used for API parameters, model names, and inline code references.
-- Mermaid diagrams are used for architecture and flow visualization.
-- Admonition blocks (tip, info, warning, danger) highlight important callouts.
-- Collapsible sections (like this one) contain supplementary material for deeper understanding.
-- All code examples are written in Python and tested against Python 3.10+.
-- Token counts and cost estimates are based on pricing as of early 2026 and may change.
-
-</details>

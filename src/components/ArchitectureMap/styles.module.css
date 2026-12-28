@@ -1,0 +1,39 @@
+.map {
+  margin: 1rem 0 1.6rem;
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 1rem;
+  background: radial-gradient(var(--ifm-color-emphasis-200) 1px, transparent 1px) 0 0 / 15px 15px;
+  container-type: inline-size;
+  font-size: .92rem;
+}
+.map figcaption { font-size: 1.1rem; font-weight: 700; }
+.options { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.map button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-400);
+  padding: .38rem .65rem;
+  border-radius: .6rem;
+}
+.map button:hover { border-color: var(--ifm-color-primary); }
+.map button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ifm-color-primary); }
+.options button[aria-pressed='true'] { background: var(--ifm-color-primary); color: var(--ifm-background-surface-color); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin: 1.1rem 0; }
+.grid button { position: relative; display: grid; padding: .65rem; text-align: left; }
+.grid small { color: var(--ifm-color-primary); font-weight: 600; }
+.grid button:not(:last-child)::after, .grid button:last-child::after {
+  position: absolute; text-align: center; width: 1.6rem; font-size: 1.25rem; color: var(--ifm-color-primary);
+}
+.grid button:first-child::after { content: '→'; left: 100%; top: calc(50% - 1rem); }
+.grid button:nth-child(2)::after { content: '↓'; top: 100%; left: calc(50% - .8rem); line-height: 1.6rem; }
+.grid button:last-child::after { content: '←'; right: 100%; top: calc(50% - 1rem); }
+.map div[aria-live] { padding: .8rem; background: var(--ifm-background-surface-color); border-left: 3px solid var(--ifm-color-primary); overflow-wrap: anywhere; }
+.map p { margin: 0 0 .4rem; }
+@container (max-width: 26rem) {
+  .grid { grid-template-columns: 1fr; }
+  .grid button:last-child { grid-row: 3; }
+  .grid button:first-child::after, .grid button:last-child::after { content: '↓'; top: 100%; left: calc(50% - .8rem); line-height: 1.6rem; }
+}

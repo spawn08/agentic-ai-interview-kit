@@ -1,5 +1,7 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
+import {groups} from './src/components/DesignDirectory/topics';
+
 const sidebars: SidebarsConfig = {
   learningPath: [
     'index',
@@ -85,67 +87,46 @@ const sidebars: SidebarsConfig = {
   ],
 
   architectureDesign: [
+    'architecture-design/design-map',
+    'architecture-design/design-labs',
+    ...groups.map(({name, route, topics}) => ({
+      type: 'category' as const,
+      label: name,
+      collapsed: true,
+      ...(route && {link: {type: 'generated-index' as const, slug: `/category/${route}`}}),
+      items: topics.map(([slug, label]) => ({
+        type: 'doc' as const, id: `architecture-design/${slug}`, label,
+      })),
+    })),
+  ],
+
+  cybersecurity: [
+    'cybersecurity/overview',
     {
-      type: 'category',
-      label: 'Principles & Patterns',
-      collapsed: false,
-      link: {type: 'generated-index', description: 'Core principles for designing agentic systems at production scale.'},
-      items: [
-        'architecture-design/design-principles',
-        'architecture-design/agent-orchestration-at-scale',
-        'architecture-design/memory-and-state-management',
-        'architecture-design/data-layer-design',
-        'architecture-design/tool-registry-design',
-        'architecture-design/multi-agent-communication',
-        'architecture-design/error-handling-and-recovery',
-        'architecture-design/observability-and-tracing',
-        'architecture-design/security-considerations',
-        'architecture-design/hallucination-mitigation',
-        'architecture-design/production-issues-and-debugging',
-      ],
+      type: 'category', label: '1. Secure an agent', collapsed: false,
+      items: ['cybersecurity/threat-model', 'cybersecurity/agent-security',
+        'cybersecurity/delegation', 'cybersecurity/incident-exercise'],
     },
     {
-      type: 'category',
-      label: 'Architecture Design Questions',
-      collapsed: false,
-      link: {type: 'generated-index', description: 'Interview-ready system design walkthroughs with architecture diagrams and trade-off analysis.'},
-      items: [
-        'architecture-design/customer-support-agent',
-        'architecture-design/code-assistant',
-        'architecture-design/research-agent',
-        'architecture-design/data-pipeline-agent',
-        'architecture-design/content-moderation',
-        'architecture-design/document-processing',
-        'architecture-design/trading-agent',
-        'architecture-design/observability-platform',
-        'architecture-design/healthcare-assistant',
-        'architecture-design/devops-agent',
-        'architecture-design/agent-memory-system',
-        'architecture-design/agent-evaluation-platform',
-        'architecture-design/workflow-orchestrator',
-        {
-          type: 'category',
-          label: 'Domain-Specific: AEC & Manufacturing',
-          collapsed: true,
-          link: {type: 'generated-index', description: 'Architecture designs for architecture, engineering, construction, and manufacturing domains.'},
-          items: [
-            'architecture-design/domain/chatgpt-for-autodesk',
-            'architecture-design/domain/cad-modifier-agent',
-            'architecture-design/domain/building-plan-generator',
-            'architecture-design/domain/design-review-system',
-            'architecture-design/domain/rag-engineering-docs',
-          ],
-        },
-      ],
+      type: 'category', label: '2. Security operations', collapsed: false,
+      items: ['cybersecurity/soc-triage', 'projects/clean-architecture', 'cybersecurity/soc-evaluation'],
     },
+    {
+      type: 'category', label: '3. Enterprise controls', collapsed: false,
+      items: ['cybersecurity/agent-identity-infrastructure', 'cybersecurity/secure-memory-architecture',
+        'cybersecurity/data-governance', 'cybersecurity/enterprise-security-observability'],
+    },
+    {type: 'ref', id: 'architecture-design/security-considerations', label: 'Incident response'},
+    {type: 'ref', id: 'core-concepts/guardrails-and-safety', label: 'Guardrails and safety'},
   ],
 
   projects: [
+    'projects/build-map',
     {
       type: 'category',
       label: 'Real-World Projects',
       collapsed: false,
-      link: {type: 'generated-index', description: 'Full implementations with runnable code, framework decision rationale, and setup instructions.'},
+      link: {type: 'generated-index', description: 'Build guides with setup instructions, implementation files and checks.'},
       items: [
         'projects/customer-support-agent',
         'projects/research-agent',

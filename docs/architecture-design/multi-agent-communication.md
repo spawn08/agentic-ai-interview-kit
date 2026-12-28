@@ -279,7 +279,9 @@ class AgentRPC:
 
 When agents are built by different teams or in different languages, a well-defined communication protocol is essential.
 
-### Agent Communication Protocol (ACP)
+### Agent Communication Protocol (ACP) and internal envelopes
+
+BeeAI's Agent Communication Protocol defined runs and sessions and has joined A2A. See the [ACP migration design](./agent-protocol-gateway.md) for actual endpoints, adapter behavior and the separate editor protocol. Within a [swarm](./agent-swarms.md), you can instead define a private queue envelope. The example and message types below are application conventions, not ACP wire fields.
 
 ```python
 class AgentProtocolMessage:

@@ -206,10 +206,10 @@ def test_get_embedding_model_reads_env_on_call(monkeypatch):
 
 
 def test_gateway_page_has_no_duplicate_imports_or_module_level_embedding_constant():
-    seen: dict[str, int] = {}
-    text = GATEWAY.read_text(encoding="utf-8")
-    module_text = text[: text.index("## How to Run")]  # later blocks are standalone client scripts
-    for _, code in python_blocks(module_text):
+    modules = list(python_blocks(GATEWAY.read_text(encoding="utf-8")))
+    assert len(modules) >= 10, "gateway sources must be rendered from the package"
+    for _, code in modules:
+        seen: dict[str, int] = {}
         for node in ast.parse(code).body:
             if isinstance(node, ast.Assign):
                 names = [t.id for t in node.targets if isinstance(t, ast.Name)]
@@ -218,7 +218,9 @@ def test_gateway_page_has_no_duplicate_imports_or_module_level_embedding_constan
                 for alias in node.names:
                     key = alias.asname or alias.name
                     seen[key] = seen.get(key, 0) + 1
-    assert seen.get("os") == 1, "import os should appear once across the gateway module blocks"
+        assert all(count == 1 for count in seen.values()), seen
+        if "def load_pricing" in code or "def get_embedding_model" in code:
+            assert seen.get("os") == 1
 
 
 def test_gateway_quickstart_env_lists_every_role_and_sources_it_safely():

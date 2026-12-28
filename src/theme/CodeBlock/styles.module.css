@@ -1,0 +1,36 @@
+.filename {
+  margin-right: auto;
+  font-family: var(--ifm-font-family-monospace);
+  overflow-wrap: anywhere;
+}
+.toolbar + pre { border-top-left-radius: 0; border-top-right-radius: 0; }
+.toolbar svg { display: block; fill: currentColor; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  color: var(--ifm-font-color-base);
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .45rem .75rem;
+  border-radius: 8px 8px 0 0;
+  background: var(--ifm-color-emphasis-100);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.toolbar button {
+  font: inherit;
+  min-height: 2rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 5px;
+  padding: .2rem .55rem;
+  color: var(--ifm-color-primary);
+  background: var(--ifm-background-surface-color);
+  cursor: pointer;
+}
+.toolbar button:hover { text-decoration: underline; }
+@media screen {
+  .limited pre { max-height: min(62vh, 36rem); overflow: auto; }
+}
+@media print {
+  .toolbar button { display: none; }
+}
